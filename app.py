@@ -11,10 +11,8 @@ aircraft_c_alt = st.number_input("Aircraft C Altitude")
 targ_spd = st.number_input("Target Crossing Speed (knots)")
 targ_alt = st.number_input("Crossing Altitude")
 spacing = st.number_input("Spacing Needed (NM)")
-
 if st.button("Calculate"):
-  
-arcrft_a_sl_dista = (aircraft_a_dist ** 2) + (((aircraft_a_alt - targ_alt) / 6076.1155) ** 2)
+  arcrft_a_sl_dista = (aircraft_a_dist ** 2) + (((aircraft_a_alt - targ_alt) / 6076.1155) ** 2)
 arcrft_a_sl_dist = math.sqrt(arcrft_a_sl_dista)
 arcrft_b_sl_dista = (aircraft_b_dist ** 2) + (((aircraft_b_alt - targ_alt) / 6076.1155) ** 2)
 arcrft_b_sl_dist = math.sqrt(arcrft_b_sl_dista)
