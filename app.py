@@ -23,17 +23,13 @@ sorted_dist = sorted(sl_dist)
 first = sorted_dist[0]
 second = sorted_dist[1]
 third = sorted_dist[2]
-
 first_index = sl_dist.index(first)
 second_index = sl_dist.index(second)
 third_index = sl_dist.index(third)
-
 targ_dist = [0, 0, 0]
-first_index = sl_dist.index(first)
-if first_index==arcrft_a_sl_dist:
-arcrft_a_distc=arcrft_a_sl_dist-spacing*2
-targ_dist[first_index] = first + spacing * 0
-targ_dist[second_index] = first + spacing * 1
-targ_dist[third_index] = first + spacing * 2
+targ_dist[first_index] = spacing * 0
+targ_dist[second_index] =spacing * 1
+targ_dist[third_index] = spacing * 2
 targ_spd[first_index]=targ_speed
-targ_speed[second_index]=targ_dist[second_index]
+targ_time[second_index]=targ_dist[second_index]+sl_dist[second_index]/targ_speed/60
+targ_time[third_index]=targ_dist[third_index]+sl_dist[third_index]/target_spd/60
