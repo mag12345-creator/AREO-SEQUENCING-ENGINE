@@ -2,15 +2,15 @@ import streamlit as st
 import math
 
 st.title("AREO MULTI-AIRCRAFT SEQUENCING ENGINE")
-aircraft_a_dist=st.text_input("Aircraft A Distance From Waypoint")
-aircraft_a_alt=st.text_input("Aircraft A Altitude")
-aircraft_b_dist=st.text_input("Aircraft B Distance From Waypoint")
-aircraft_b_alt=st.text_input("Aircraft B Altitude")
-aircraft_c_dist=st.text_input("Aircraft B Distance From Waypoint")
-aircraft_c_alt=st.text_input("Aircraft C Altitude")
-targ_spd=st.text_input("Target Crossing Speed")
-targ_alt=st.text_input("Crossing Altitude")
-spacing=st.text_input("Spacing Needed (NM)")
+aircraft_a_dist=float(st.number_input("Aircraft A Distance From Waypoint"))
+aircraft_a_alt=float(st.number_input("Aircraft A Altitude"))
+aircraft_b_dist=float(st.number_input("Aircraft B Distance From Waypoint"))
+aircraft_b_alt=float(st.number_input("Aircraft B Altitude"))
+aircraft_c_dist=float(st.number_input("Aircraft B Distance From Waypoint"))
+aircraft_c_alt=float(st.number_input("Aircraft C Altitude"))
+targ_spd=float(st.number_input("Target Crossing Speed"))
+targ_alt=float(st.number_input("Crossing Altitude"))
+spacing=float(st.number_input("Spacing Needed (NM)"))
 
 arcrft_a_sl_dista=(aircraft_a_dist ** 2) + (((aircraft_a_alt-targ_alt)/6076.1155) ** 2)
 arcrft_a_sl_dist=math.sqrt(arcrft_a_sl_dista)
@@ -31,7 +31,13 @@ targ_dist[first_index] = spacing * 0
 targ_dist[second_index] =spacing * 1
 targ_dist[third_index] = spacing * 2
 targ_time[first_index]=sl_dist[first_index]/targ_spd/60
-targ_time[second_index]=targ_dist[second_index]+sl_dist[second_index]/targ_speed/60
-targ_time[third_index]=targ_dist[third_index]+sl_dist[third_index]/target_spd/60
+targ_time[second_index]=targ_dist[second_index]+sl_dist[second_index]/targ_spd/60
+targ_time[third_index]=targ_dist[third_index]+sl_dist[third_index]/targ_spd/60
 targ_spd[second_index]=sl_dist[second_index]/(targ_dist[second_index]/targ_spd)*60
-targ_spd[third_index]=sl_dist[third_index]/(targ_dist[second_index]/targ/spd)*60
+targ_spd[third_index]=sl_dist[third_index]/(targ_dist[second_index]/targ_spd)*60
+
+arcrft_a_sl_dist=("Aircraft A")
+arcrft_b_sl_dist=("Aircraft B")
+arcrft_c_sl_dist=("Aircraft C")
+
+print(f"{[first_index]} fly at {targ_spd} knots, {[second_index]} fly at {targ_spd[second_index]} knots, {[third_index]} fly at {targ_spd[third_index]} knots")
